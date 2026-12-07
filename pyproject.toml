@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pgl-functions"
-version = "0.2.0"
+version = "0.1.0"
 description = "Light machine learning, MLOps and GenAI utilities for post-graduation courses, without PyTorch, TensorFlow or Keras"
 readme = "README.md"
 requires-python = ">=3.10"
