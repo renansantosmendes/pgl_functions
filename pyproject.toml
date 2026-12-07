@@ -1,0 +1,79 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pgl-functions"
+version = "0.2.0"
+description = "Light machine learning, MLOps and GenAI utilities for post-graduation courses, without PyTorch, TensorFlow or Keras"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "Renan Santos Mendes", email = "renansantosmendes@gmail.com"},
+]
+keywords = ["machine-learning", "mlflow", "generative-ai", "utilities"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "numpy",
+    "pandas",
+    "matplotlib>=3.5.0",
+    "seaborn>=0.12.0",
+    "plotly>=5.18.0",
+    "scikit-learn",
+    "mlflow",
+    "requests",
+    "pydantic",
+    "groq",
+    "langchain-core",
+    "langchain-community",
+    "langchain-groq",
+]
+
+[project.optional-dependencies]
+market = ["yfinance"]
+wandb = ["wandb", "python-dotenv", "nbformat"]
+dev = [
+    "yfinance",
+    "wandb",
+    "python-dotenv",
+    "nbformat",
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "ruff>=0.4.0",
+    "mypy>=1.0.0",
+    "build",
+    "twine",
+]
+
+[project.urls]
+Homepage = "https://github.com/renansantosmendes/pgl_functions"
+Repository = "https://github.com/renansantosmendes/pgl_functions.git"
+Issues = "https://github.com/renansantosmendes/pgl_functions/issues"
+
+[tool.setuptools.packages.find]
+include = ["pgl_functions*"]
+
+[tool.setuptools.package-data]
+"pgl_functions.deep_learning.data" = ["*.json"]
+
+[tool.semantic_release]
+version_toml = ["pyproject.toml:project.version"]
+version_variables = ["pgl_functions/__init__.py:__version__"]
+commit_message = "chore(release): {version} [skip ci]"
+tag_format = "v{version}"
+major_on_zero = false
+
+[tool.semantic_release.branches.main]
+match = "main"
+
+[tool.semantic_release.changelog]
+exclude_commit_patterns = []
